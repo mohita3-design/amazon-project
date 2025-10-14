@@ -1,0 +1,280 @@
+{
+    "env": "hr_experts",
+    "model_provider": "fireworks",
+    "model": "qwen3-coder-480b-a35b-instruct",
+    "num_trials": 3,
+    "temperature": 1,
+    "interface_num": 1,
+    "task": {
+      "user_id": "7",
+      "instruction": "You are Renee Mosley (reneemosley@company.com), an HR Manager. Enroll Pamela Alvarez (alvarez552@protonmail.com) in the “Life Insurance Plan,” with coverage taking effect on October 25, 2025.",
+      "actions": [
+      {
+        "name": "discover_user_employee_entities",
+        "arguments": {
+          "entity_type": "users",
+          "filters": {
+            "email": "reneemosley@company.com"
+          }
+        },
+        "output": {
+          "count": 1,
+          "entity_type": "users",
+          "results": [
+            {
+              "created_at": "2024-01-05T11:36:06",
+              "email": "reneemosley@company.com",
+              "first_name": "Renee",
+              "last_name": "Mosley",
+              "mfa_enabled": false,
+              "phone_number": "+19386974032",
+              "role": "hr_manager",
+              "status": "active",
+              "updated_at": "2025-01-10T07:03:34",
+              "user_id": "7"
+            }
+          ],
+          "success": true
+        }
+      },
+      {
+        "name": "check_approval",
+        "arguments": {
+          "action": "create_benefits_plan",
+          "requester_email": "reneemosley@company.com"
+        },
+        "output": {
+          "approval_valid": true,
+          "approved_by": "finance_officer",
+          "message": "Approved by authorized role: finance_officer"
+        }
+      },
+      {
+        "name": "discover_user_employee_entities",
+        "arguments": {
+          "entity_type": "users",
+          "filters": {
+            "email": "alvarez552@protonmail.com"
+          }
+        },
+        "output": {
+          "count": 1,
+          "entity_type": "users",
+          "results": [
+            {
+              "created_at": "2024-06-19T06:34:32",
+              "email": "alvarez552@protonmail.com",
+              "first_name": "Pamela",
+              "last_name": "Alvarez",
+              "mfa_enabled": false,
+              "phone_number": "+19298961574",
+              "role": "employee",
+              "status": "active",
+              "updated_at": "2024-09-05T11:11:32",
+              "user_id": "125"
+            }
+          ],
+          "success": true
+        }
+      },
+      {
+        "name": "discover_benefits_entities",
+        "arguments": {
+          "entity_type": "benefits_plans",
+          "filters": {
+            "plan_name": "Life Insurance Plan"
+          }
+        },
+        "output": {
+          "count": 1,
+          "entity_type": "benefits_plans",
+          "results": [
+            {
+              "created_at": "2023-08-10T18:47:27",
+              "effective_date": "2023-08-19",
+              "employee_cost": 0.0,
+              "employer_cost": 50.0,
+              "expiration_date": "2027-05-23",
+              "plan_id": "21",
+              "plan_name": "Life Insurance Plan",
+              "plan_type": "life_insurance",
+              "provider": "MetLife",
+              "status": "active",
+              "updated_at": "2024-08-13T15:49:58"
+            }
+          ],
+          "success": true
+        }
+      },
+      {
+        "name": "discover_benefits_entities",
+        "arguments": {
+          "entity_type": "employee_benefits",
+          "filters": {
+            "beneficiary_name": "Pamela Alvarez"
+          }
+        },
+        "output": {
+          "count": 2,
+          "entity_type": "employee_benefits",
+          "results": [
+            {
+              "beneficiary_name": "Pamela Alvarez",
+              "beneficiary_relationship": "self",
+              "coverage_level": "employee_only",
+              "created_at": "2025-03-10T08:00:06",
+              "employee_id": "79",
+              "enrollment_date": "2024-11-25",
+              "enrollment_id": "214",
+              "plan_id": "16",
+              "status": "active",
+              "updated_at": "2025-05-01T15:56:50"
+            },
+            {
+              "beneficiary_name": "Pamela Alvarez",
+              "beneficiary_relationship": "self",
+              "coverage_level": "employee_only",
+              "created_at": "2025-08-26T23:22:21",
+              "employee_id": "79",
+              "enrollment_date": "2025-08-23",
+              "enrollment_id": "215",
+              "plan_id": "32",
+              "status": "active",
+              "updated_at": "2025-08-26T23:22:21"
+            }
+          ],
+          "success": true
+        }
+      },
+      {
+        "name": "manage_benefits_plan",
+        "arguments": {
+          "action": "create",
+          "plan_data": {
+            "plan_name": "Life Insurance Plan",
+            "effective_date": "2025-10-25",
+            "plan_type": "life_insurance",
+            "provider": "MetLife"
+          },
+          "plan_id": "21"
+        },
+        "output": {
+          "action": "create",
+          "message": "Benefits plan 54 created successfully",
+          "plan_data": {
+            "created_at": "2025-10-01T12:00:00",
+            "effective_date": "2025-10-25",
+            "employee_cost": null,
+            "employer_cost": null,
+            "expiration_date": null,
+            "plan_id": "54",
+            "plan_name": "Life Insurance Plan",
+            "plan_type": "life_insurance",
+            "provider": "MetLife",
+            "status": "active",
+            "updated_at": "2025-10-01T12:00:00"
+          },
+          "plan_id": "54",
+          "success": true
+        }
+      },
+      {
+        "name": "manage_audit_logs",
+        "arguments": {
+          "action": "create",
+          "operation": "create",
+          "reference_id": "322",
+          "reference_type": "benefits_plans",
+          "user_id": "7"
+        },
+        "output": {
+          "action": "create",
+          "field_name": null,
+          "log_id": "2885",
+          "new_value": null,
+          "old_value": null,
+          "reference_id": "322",
+          "reference_type": "benefits_plans",
+          "timestamp": "2025-10-01T12:00:00",
+          "user_id": "7"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "instruction",
+        "to": "discover_user_employee_entities",
+        "connection": {
+          "output": "entity_type, email",
+          "input": "entity_type, email"
+        }
+      },
+      {
+        "from": "discover_user_employee_entities",
+        "to": "check_approval",
+        "connection": {
+          "output": "results[0].email",
+          "input": "requester_email"
+        }
+      },
+      {
+        "from": "instruction",
+        "to": "check_approval",
+        "connection": {
+          "output": "action",
+          "input": "action"
+        }
+      },
+      {
+        "from": "instruction",
+        "to": "discover_benefits_entities",
+        "connection": {
+          "output": "entity_type, plan_name, beneficiary_name",
+          "input": "entity_type, plan_name, beneficiary_name"
+        }
+      },
+      {
+        "from": "discover_benefits_entities",
+        "to": "manage_benefits_plan",
+        "connection": {
+          "output": "results[0].plan_id, results[0].plan_name, results[0].plan_type, results[0].provider",
+          "input": "plan_id, plan_name, plan_type, provider"
+        }
+      },
+      {
+        "from": "instruction",
+        "to": "manage_benefits_plan",
+        "connection": {
+          "output": "action, effective_date",
+          "input": "action, effective_date"
+        }
+      },
+      {
+        "from": "discover_user_employee_entities",
+        "to": "manage_audit_logs",
+        "connection": {
+          "output": "results[0].user_id",
+          "input": "user_id"
+        }
+      },
+      {
+        "from": "discover_benefits_entities",
+        "to": "manage_audit_logs",
+        "connection": {
+          "output": "entity_type",
+          "input": "reference_type"
+        }
+      },
+      {
+        "from": "instruction",
+        "to": "manage_audit_logs",
+        "connection": {
+          "output": "action, operation, reference_id",
+          "input": "action, operation, reference_id"
+        }
+      }
+    ],
+      "outputs": [],
+      "num_edges": 9
+    }
+  }
