@@ -7,7 +7,7 @@
   "interface_num": 1,
   "task": {
     "user_id": "7",
-      "instruction": "You are Renee Mosley (reneemosley@company.com), an HR Manager. Approve a bereavement leave request for Randy Williams (williams441@outlook.com) from December 9, 2024, to December 17, 2024. Update the request status to “approved” and adjust the remaining leave balance accordingly.",
+      "instruction": "You are an Renee Mosley (reneemosley@company.com), an HR Manager. Approve a bereavement leave request for Randy Williams (williams441@outlook.com) from December 9, 2024, to December 17, 2024. Update the request status to “approved” and adjust the remaining leave balance accordingly.",
     "actions": [
     {
       "name": "discover_user_employee_entities",
