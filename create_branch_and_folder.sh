@@ -1,5 +1,5 @@
 # Change this information
-TRAINER_NAME="shreyansh.s1"
+TRAINER_NAME="mohit.a3"
 DB_NAME="hr_experts"
 INTERFACE_NUM="1"
 COMPLEXITY_LEVEL="Medium"
