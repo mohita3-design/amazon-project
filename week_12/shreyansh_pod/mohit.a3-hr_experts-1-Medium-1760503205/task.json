@@ -153,16 +153,16 @@
         "from": "instruction",
         "to": "discover_user_employee_entities",
         "connection": {
-          "output": "email, role",
-          "input": "email, role"
+          "output": "entity_type,email, role",
+          "input": "entity_type,filters.email, filters.role"
         }
       },
       {
         "from": "instruction",
         "to": "discover_leave_entities",
         "connection": {
-          "output": "leave_type, start_date",
-          "input": "leave_type, start_date"
+          "output": "entity_type,leave_type, start_date",
+          "input": "entity_type,filters.leave_type, filters.start_date"
         }
       },
       {
